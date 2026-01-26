@@ -1,22 +1,26 @@
 package dew.vishnu.chat_app.config;
 
+import dew.vishnu.chat_app.websocket.StompUserInterceptor;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.messaging.simp.config.ChannelRegistration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
 import org.springframework.web.socket.config.annotation.EnableWebSocketMessageBroker;
 import org.springframework.web.socket.config.annotation.StompEndpointRegistry;
 import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerConfigurer;
 
 /**
- * Central WebSocket + STOMP configuration
+ * Central WebSocket + STOMP configuration + Inbound Channel Interceptor
  */
 @Configuration
 @EnableWebSocketMessageBroker // enables STOMP Handler, creates message broker , creates inbound and outbound channe
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     private final WebSocketProperties properties;
+    private final StompUserInterceptor stompUserInterceptor
 
-    public WebSocketConfig(WebSocketProperties properties){
+    public WebSocketConfig(WebSocketProperties properties,StompUserInterceptor stompUserInterceptor){
         this.properties = properties;
+        this.stompUserInterceptor = stompUserInterceptor;
     }
 
     /**
@@ -42,4 +46,13 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
                 .setAllowedOriginPatterns("*")//Allow cross-origin request
                 .withSockJS();// Enables SockJS fallback
     }
+
+    /**
+     * Register Inbounder channel Interceptor
+     */
+    @Override
+    public void configureClientInboundChannel(ChannelRegistration registration) {
+        registration.interceptors(stompUserInterceptor);
+    }
+
 }
