@@ -36,6 +36,9 @@ public class WebSocketProperties {
     @NotBlank
     private String topicPrefix;
 
+    @NotBlank
+    private String chatTopic;
+
     //===== Getters and Setters=====
 
 
@@ -61,5 +64,13 @@ public class WebSocketProperties {
 
     public void setEndpoint(String endpoint) {
         this.endpoint = endpoint;
+    }
+
+    public String getChatTopic() {
+        return chatTopic;
+    }
+
+    public void setChatTopic(String chatTopic) {
+        this.chatTopic = topicPrefix + chatTopic;
     }
 }

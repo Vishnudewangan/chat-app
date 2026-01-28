@@ -16,7 +16,7 @@ import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerCo
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     private final WebSocketProperties properties;
-    private final StompUserInterceptor stompUserInterceptor
+    private final StompUserInterceptor stompUserInterceptor;
 
     public WebSocketConfig(WebSocketProperties properties,StompUserInterceptor stompUserInterceptor){
         this.properties = properties;

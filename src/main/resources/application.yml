@@ -1,5 +1,6 @@
 chat:
   websocket:
     endpoint: "/ws"
-    appPrefix: "/app"
-    topicPrefix: "/topic"
+    app-prefix: "/app"
+    topic-prefix: "/topic"
+    chat-topic: "/chat"

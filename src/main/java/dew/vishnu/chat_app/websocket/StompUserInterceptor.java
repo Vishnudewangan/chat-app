@@ -7,7 +7,9 @@ import org.springframework.messaging.MessageChannel;
 import org.springframework.messaging.simp.stomp.StompCommand;
 import org.springframework.messaging.simp.stomp.StompHeaderAccessor;
 import org.springframework.messaging.support.ChannelInterceptor;
+import org.springframework.stereotype.Component;
 
+@Component
 public class StompUserInterceptor implements ChannelInterceptor {
 
     @Override
@@ -21,8 +23,13 @@ public class StompUserInterceptor implements ChannelInterceptor {
                 throw new IllegalArgumentException("Username is required");
             }
 
-            //Store username in STOMP session (server memory)
-            accessor.getSessionAttributes().put("username",username);
+            // storing username into Stomp session
+            if (accessor.getSessionAttributes() != null) {
+                accessor.getSessionAttributes().put("username", username);
+            }
+
+            //  bind Principal
+            accessor.setUser(() -> username);
         }
         return message;
     }
